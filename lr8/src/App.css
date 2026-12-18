@@ -1,0 +1,28 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #202b40;
+  --accent: #3156bc;
+  --border: #ccd4e2;
+  --text-muted: #59667b;
+}
+main { max-width: 36rem; margin: 8vh auto; padding: 0 12px; }
+form, .filters, li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+button, form input {
+  font: inherit;
+  color: inherit;
+  background: white;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+form input, li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+form button, [aria-pressed="true"] { color: white; background: var(--accent); }
+.filters { margin: 20px 0; }
+.filters button { padding: 6px 9px; font-size: 14px; }
+ul { padding: 0; }
+li { padding: 12px 0; border-top: 1px solid var(--border); }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+input:checked + span { text-decoration: line-through; color: var(--text-muted); }
+p { color: var(--text-muted); }
