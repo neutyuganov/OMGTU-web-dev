@@ -1,0 +1,31 @@
+.heading, .filters, .filters label, .prices, .grid, .meta, .buy, .details { display: flex; align-items: center; gap: var(--gap); flex-wrap: wrap; }
+.heading, .buy, .meta { justify-content: space-between; }
+.heading input[type=search] { max-width: 350px; padding: 13px 18px; border-radius: 30px; }
+.filters { margin: 24px 0; gap: 12px; }
+.filters select { width: auto; }
+.prices { gap: 6px; flex-wrap: nowrap; max-width: 245px; }
+.filters label { gap: 8px; }
+.filters button, .back { color: var(--accent); background: transparent; padding: 8px 0; }
+.filters button { margin-left: auto; }
+.grid { align-items: stretch; }
+.card { display: flex; flex-direction: column; width: calc((100% - 2 * var(--gap)) / 3); padding: 12px; background: white; border-radius: var(--radius); border: 1px solid #e6e8f0; }
+.card a { color: inherit; text-decoration: none; }
+.art { background: #e3e9ff; border-radius: 11px; overflow: hidden; }
+.card:nth-child(3n+2) .art { background: #ffe5d4; }
+.card:nth-child(3n) .art { background: #d7eee6; }
+.art img { width: 100%; display: block; transition: transform .2s; }
+.card a:hover img { transform: scale(1.04); }
+.meta { margin: 14px 8px 4px; font-size: .85rem; color: var(--muted); }
+.card h2 { margin: 0 8px 16px; }
+.buy { margin-top: auto; padding: 0 8px 6px; gap: 8px; }
+.buy strong { font-size: 1.3rem; }
+.details { margin-top: 20px; }
+.details > * { flex: 1 1 310px; }
+.details h1, .details p { margin-bottom: 20px; }
+.details .buy { padding: 0; }
+@media(max-width:980px) { .card { width: calc((100% - var(--gap)) / 2); } }
+@media(max-width:680px) {
+  .card, .filters select { width: 100%; }
+  .prices, .heading input[type=search] { max-width: none; width: 100%; }
+  .filters { font-size: .92rem; }
+}
