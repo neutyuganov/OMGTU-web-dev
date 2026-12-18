@@ -73,8 +73,7 @@ export default function App() {
       <TodoSearch value={searchQuery} onChange={setSearchQuery} isSearching={isSearching} />
       <TodoFilters filter={filter} onChange={setFilter} />
       {!isSearching && <TodoList filter={filter} totalCount={todos.length} isSearchActive={isSearchActive}
-        searchError={isSearchActive ? searchError : ''} todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} onEdit={editTodo} />}
+        searchError={searchError} todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} onEdit={editTodo} />}
     </main>
   );
 }
-
