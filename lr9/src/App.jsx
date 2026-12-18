@@ -11,55 +11,47 @@ export default function App() {
 
   const [todos, setTodos] = useState(readStoredTodos);
   const [searchQuery, setSearchQuery] = useState('');
-  const [searchResults, setSearchResults] = useState(null);
-  const [isSearching, setIsSearching] = useState(false);
-  const [searchError, setSearchError] = useState('');
+  const [response, setResponse] = useState(null);
   const [filter, setFilter] = useState('all');
 
-  // Сохранение при изменении
   useEffect(() => {
-    const data = JSON.stringify(todos);
-    localStorage.setItem('todos', data);
+    localStorage.setItem('todos', JSON.stringify(todos));
   }, [todos]);
 
   const trimmedQuery = searchQuery.trim();
-  const debouncedQuery = useDebounce(trimmedQuery, 300);
+  // Отличаем повторный ввод того же слова после очистки от предыдущего запроса.
+  const request = useMemo(() => ({ query: trimmedQuery }), [trimmedQuery]);
+  const debounced = useDebounce(request, 300);
+  const isSearchActive = Boolean(trimmedQuery);
+  const current = response?.request === request ? response : null;
+  const isSearching = isSearchActive && !current;
+  const searchResults = current?.items;
+  const searchError = current?.error || '';
 
   useEffect(() => {
-    if (!debouncedQuery) {
-      setSearchResults(null);
-      setIsSearching(false);
-      setSearchError('');
-      return undefined;
-    }
+    if (!request.query || request !== debounced) return;
     const controller = new AbortController();
-    setIsSearching(true);
-    setSearchError('');
-
-    searchTodos(debouncedQuery, { signal: controller.signal })
-      .then((matched) => {
-        setSearchResults(matched);
-        setIsSearching(false);
-      })
-      .catch((err) => {
-        if (err.name === 'AbortError') return;
-        setSearchError(err.message || 'Не удалось выполнить поиск задач');
-        setIsSearching(false);
+    searchTodos(request.query, { signal: controller.signal })
+      .then(items => setResponse({ request, items }))
+      .catch(err => {
+        if (err.name !== 'AbortError') {
+          setResponse({ request, error: err.message || 'Не удалось выполнить поиск задач' });
+        }
       });
-
     return () => controller.abort();
-  }, [debouncedQuery]);
-  const isSearchActive = Boolean(trimmedQuery) && trimmedQuery === debouncedQuery;
+  }, [request, debounced]);
   const visibleBaseTodos = useMemo(() => {
-    if (!isSearchActive || searchResults === null) return todos;
+    if (!isSearchActive) return todos;
+    if (!searchResults) return [];
     const todosById = new Map(todos.map(todo => [todo.id, todo]));
     return searchResults.map(item => todosById.get(item.id)).filter(Boolean);
   }, [isSearchActive, searchResults, todos]);
 
   function updateTodos(nextTodos) {
     setTodos(nextTodos);
-    if (isSearchActive && searchResults !== null) {
-      setSearchResults(nextTodos.filter(t => t.text.toLowerCase().includes(debouncedQuery.toLowerCase())));
+    if (searchResults) {
+      const items = nextTodos.filter(t => t.text.toLowerCase().includes(trimmedQuery.toLowerCase()));
+      setResponse({ request, items });
     }
   }
 
@@ -78,10 +70,11 @@ export default function App() {
     <main>
       <h1>ToDo-лист</h1>
       <TodoForm onAdd={addTodo} />
-      <TodoSearch value={searchQuery} onChange={setSearchQuery} isSearching={isSearchActive && isSearching} />
+      <TodoSearch value={searchQuery} onChange={setSearchQuery} isSearching={isSearching} />
       <TodoFilters filter={filter} onChange={setFilter} />
-      <TodoList filter={filter} totalCount={todos.length} isSearchActive={isSearchActive && !isSearching}
-        searchError={isSearchActive ? searchError : ''} todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} onEdit={editTodo} />
+      {!isSearching && <TodoList filter={filter} totalCount={todos.length} isSearchActive={isSearchActive}
+        searchError={isSearchActive ? searchError : ''} todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} onEdit={editTodo} />}
     </main>
   );
 }
+
