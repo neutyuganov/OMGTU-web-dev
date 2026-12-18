@@ -1,6 +1,6 @@
 main { max-width: 36rem; margin: 8vh auto; padding: 0 12px; }
 form, .filters, li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-button, form input {
+button, form input, .todo-search-input {
   font: inherit;
   color: inherit;
   background: white;
@@ -40,4 +40,15 @@ button:disabled { opacity: .55; cursor: default; }
 @media (max-width: 560px) {
   .todo-edit-input { flex-basis: 100%; }
   li span { flex-basis: 75%; }
+}
+.todo-search { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.todo-search-field { position: relative; display: flex; flex: 1; align-items: center; }
+.todo-search-input { width: 100%; padding-right: 78px; }
+.search-status { position: absolute; right: 12px; font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.error-state { color: var(--danger); }
+.todo-search-field, .todo-search-input { min-width: 0; box-sizing: border-box; }
+@media (max-width: 560px) {
+  .todo-form-meta { flex-wrap: wrap; gap: 4px; }
+  .todo-search { flex-wrap: wrap; gap: 6px; }
+  .todo-search-field { flex-basis: 100%; }
 }
