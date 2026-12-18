@@ -21,3 +21,4 @@ img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; borde
   .details { grid-template-columns: 1fr; }
   .details img { max-width: 240px; }
 }
+img { background: #eef1f7 url("/no-poster.svg") center / contain no-repeat; }
