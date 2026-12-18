@@ -17,6 +17,7 @@ export default function Catalog() {
   const [filters, setFilters] = useState(location.state?.filters || empty);
   const { query, category, min, max, available } = filters;
   const error = priceError(filters);
+  const hasFilters = Boolean(query || category || min || max || available);
   const trimmed = query.trim();
   const search = useDebounce(trimmed, 300);
   const result = useProducts(trimmed === search ? '?q=' + encodeURIComponent(search) : null);
@@ -39,8 +40,13 @@ export default function Catalog() {
     <main>
       <div className={s.heading}>
         <h1>Консоли и игры</h1>
-        <input type="search" aria-label="Поиск по названию" placeholder="Поиск по названию"
-          value={query} name="query" onChange={update} />
+        <label className={s.search}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" /><path d="M15 15l6 6" />
+          </svg>
+          <input type="search" aria-label="Поиск по названию" placeholder="Поиск по названию"
+            value={query} name="query" onChange={update} />
+        </label>
       </div>
       <section className={s.filters} aria-label="Фильтры">
         <select name="category" aria-label="Категория" value={category} onChange={update}>
@@ -55,7 +61,7 @@ export default function Catalog() {
           })}
         </div>
         <label><input type="checkbox" name="available" checked={available} onChange={update} />Только в наличии</label>
-        <button onClick={() => change(empty)}>Сбросить</button>
+        <button disabled={!hasFilters} onClick={() => change(empty)}>Сбросить</button>
       </section>
       {error ? <p id="price-error" role="alert">{error}</p> :
         result.status !== 'success' ? <Status result={result} /> :
@@ -64,8 +70,8 @@ export default function Catalog() {
           {items.map(p => (
             <article key={p.id} className={s.card}>
               <Link to={'/product/' + p.id} state={{ from: location.pathname }}>
-                <div className={s.art}><Image src={p.image} title={p.title} /></div>
-                <div className={s.meta}><span>{p.inStock ? 'В наличии' : 'Нет в наличии'}</span><span>★ {p.rating}</span></div>
+                <div className={s.art} data-product={p.id} data-category={p.category}><Image src={p.image} title={p.title} /></div>
+                <div className={s.meta}><span data-stock={p.inStock}>{p.inStock ? 'В наличии' : 'Нет в наличии'}</span><span aria-label={'Рейтинг ' + p.rating}>★ {p.rating.toLocaleString('ru-RU')}</span></div>
                 <h2>{p.title}</h2>
               </Link>
               <div className={s.buy}><strong>{money(p.price)}</strong><Buy product={p} /></div>

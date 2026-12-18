@@ -1,31 +1,78 @@
-.heading, .filters, .filters label, .prices, .grid, .meta, .buy, .details { display: flex; align-items: center; gap: var(--gap); flex-wrap: wrap; }
+.heading, .filters, .filters label, .prices, .grid, .meta, .buy, .details {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  flex-wrap: wrap;
+}
 .heading, .buy, .meta { justify-content: space-between; }
-.heading input[type=search] { max-width: 350px; padding: 13px 18px; border-radius: 30px; }
-.filters { margin: 24px 0; gap: 12px; }
-.filters select { width: auto; }
-.prices { gap: 6px; flex-wrap: nowrap; max-width: 245px; }
-.filters label { gap: 8px; }
+.search { position: relative; width: min(390px, 100%); }
+.search svg { position: absolute; left: 14px; top: 13px; color: var(--muted); }
+.search input[type=search] { padding-left: 44px; }
+.search input, .filters input:not([type=checkbox]), .filters select { height: 46px; }
+.filters { margin: 20px 0 28px; gap: 12px; }
+.filters select { width: 190px; }
+.prices { gap: 8px; flex-wrap: nowrap; max-width: 260px; }
+.filters label { gap: 9px; margin-left: 8px; cursor: pointer; }
 .filters button, .back { color: var(--accent); background: transparent; padding: 8px 0; }
 .filters button { margin-left: auto; }
+.filters button:disabled { color: #78827f; cursor: default; }
+.filters button:enabled:hover, .back:hover { text-decoration: underline; }
 .grid { align-items: stretch; }
-.card { display: flex; flex-direction: column; width: calc((100% - 2 * var(--gap)) / 3); padding: 12px; background: white; border-radius: var(--radius); border: 1px solid #e6e8f0; }
+.card {
+  display: flex;
+  flex-direction: column;
+  width: calc((100% - 2 * var(--gap)) / 3);
+  padding: 12px;
+  background: white;
+  border-radius: var(--radius);
+  border: 1px solid #e0e5e2;
+}
 .card a { color: inherit; text-decoration: none; }
-.art { background: #e3e9ff; border-radius: 11px; overflow: hidden; }
-.card:nth-child(3n+2) .art { background: #ffe5d4; }
-.card:nth-child(3n) .art { background: #d7eee6; }
-.art img { width: 100%; display: block; transition: transform .2s; }
-.card a:hover img { transform: scale(1.04); }
-.meta { margin: 14px 8px 4px; font-size: .85rem; color: var(--muted); }
-.card h2 { margin: 0 8px 16px; }
-.buy { margin-top: auto; padding: 0 8px 6px; gap: 8px; }
-.buy strong { font-size: 1.3rem; }
+.art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.6;
+  background: #f0f3f2;
+  border-radius: var(--control);
+  overflow: hidden;
+  position: relative;
+}
+.art img {
+  position: absolute;
+  width: 88%;
+  height: 82%;
+  object-fit: contain;
+  transition: transform .22s;
+}
+.art[data-product=switch] img { mix-blend-mode: multiply; width: 80%; }
+.art[data-product=switch2] img { width: 93%; height: 93%; top: -10%; }
+.art[data-category="Игры"] img { filter: drop-shadow(0 6px 6px #15202230); }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .card a:hover img { transform: scale(1.045); }
+}
+.meta { margin: 16px 9px 5px; font-size: .86rem; color: var(--muted); }
+.meta [data-stock] { display: flex; align-items: center; gap: 7px; }
+.meta [data-stock]::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #85908e; }
+.meta [data-stock=true]::before { background: #009887; }
+.card h2 { margin: 0 9px 20px; font-size: 1.27rem; }
+.buy { margin-top: auto; padding: 0 9px 8px; gap: 8px; }
+.buy strong { font-size: 1.35rem; letter-spacing: -.025em; }
 .details { margin-top: 20px; }
 .details > * { flex: 1 1 310px; }
+.details .art { background: #e9eeeb; aspect-ratio: 1.2; }
 .details h1, .details p { margin-bottom: 20px; }
 .details .buy { padding: 0; }
-@media(max-width:980px) { .card { width: calc((100% - var(--gap)) / 2); } }
-@media(max-width:680px) {
-  .card, .filters select { width: 100%; }
-  .prices, .heading input[type=search] { max-width: none; width: 100%; }
-  .filters { font-size: .92rem; }
+@media(max-width:1020px) { .card { width: calc((100% - var(--gap)) / 2); } }
+@media(max-width:850px) {
+  .filters select { width: 158px; }
+  .prices { max-width: 215px; }
+  .filters { gap: 10px; font-size: .92rem; }
+  .filters label { margin: 0; }
 }
+@media(max-width:735px) {
+  .search, .filters select { width: 100%; }
+  .prices { max-width: none; width: 100%; }
+  .filters { margin: 10px 0 18px; }
+  .heading { gap: 16px; }
+}
+@media(max-width:650px) { .card { width: 100%; } }

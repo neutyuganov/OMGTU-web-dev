@@ -2,9 +2,9 @@
 .panel, .form { display: flex; flex-direction: column; gap: 14px; align-self: start; }
 .panel p, .item, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
 .panel small { color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 16px; }
-.panel a { background: var(--accent); color: white; text-align: center; padding: 12px; border-radius: 10px; }
+.panel a { background: var(--accent); color: white; text-align: center; padding: 12px; border-radius: var(--control); }
 .item, .form { margin: 18px 0; }
-.item img { width: 110px; }
+.item img { width: 110px; height: 90px; object-fit: contain; }
 .item h2 { font-size: 1.05rem; flex: 1 1 145px; }
 .controls button { padding: 6px 12px; }
 .remove { padding: 6px 0; color: var(--accent); background: transparent; }

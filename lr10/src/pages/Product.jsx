@@ -18,9 +18,9 @@ export default function Product() {
       {result.status !== 'success' ? <Status result={result} /> :
         !p || p.id !== id ? <h1>Товар не найден</h1> :
         <article className={s.details}>
-          <div className={s.art}><Image src={p.image} title={p.title} /></div>
+          <div className={s.art} data-product={p.id} data-category={p.category}><Image src={p.image} title={p.title} /></div>
           <div>
-            <p>{p.category} · ★ {p.rating}</p>
+            <p>{p.category} · ★ {p.rating.toLocaleString('ru-RU')}</p>
             <h1>{p.title}</h1>
             <p>{p.description}</p>
             <p>{p.inStock ? 'В наличии' : 'Нет в наличии'}</p>

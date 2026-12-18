@@ -33,7 +33,7 @@ export default function Checkout() {
 
   if (!count) return (
     <main>
-      <h1>{done ? 'Учебный заказ оформлен' : 'Корзина пуста'}</h1>
+      <h1>{done ? 'Заказ оформлен' : 'Корзина пуста'}</h1>
       <Link to="/">В каталог</Link>
     </main>
   );
@@ -72,7 +72,6 @@ export default function Checkout() {
               </div>
             );
           })}
-          <p>Учебная форма. Используйте вымышленные данные. Оплата и доставка не выполняются.</p>
           <button type="submit" disabled={Boolean(errors.comment)}>Оформить заказ</button>
         </form>
       </main>
