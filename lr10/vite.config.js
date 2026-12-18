@@ -10,8 +10,13 @@ function setupApi(server) {
     const result = id
       ? products.find(product => product.id === id)
       : products.filter(product => product.title.toLowerCase().includes(query));
-    res.writeHead(result ? 200 : 404, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify(result ?? null));
+    if (!result) {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify(result));
   });
 }
 

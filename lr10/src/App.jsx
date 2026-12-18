@@ -1,3 +1,4 @@
+import Checkout from './pages/Checkout.jsx';
 import Cart from './pages/Cart.jsx';
 import CartProvider from './context/CartProvider.jsx';
 import { useCartContext } from './context/cart.js';
@@ -27,6 +28,7 @@ export default function App() {
         <Route index element={<Catalog />} />
         <Route path="/product/:id" element={<Product />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
         <Route path="*" element={<main><h1>404 · Страница не найдена</h1><Link to="/">В каталог</Link></main>} />
       </Route>
     </Routes></CartProvider>

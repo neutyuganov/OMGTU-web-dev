@@ -27,7 +27,7 @@ export default function Cart() {
         ))}
         <button className={s.remove} onClick={clear}>Очистить корзину</button>
       </main>
-      <Summary />
+      <Summary><Link to="/checkout">К оформлению</Link></Summary>
     </>
   );
 }
