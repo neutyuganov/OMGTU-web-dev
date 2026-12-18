@@ -1,0 +1,21 @@
+.layout {
+  max-width: 1360px; margin: auto; padding: 0 4%;
+  display: grid; gap: 28px;
+  grid-template-areas: "header header" "main main" "footer footer";
+  grid-template-columns: minmax(0,1fr) 310px;
+}
+.layout:has(> aside) { grid-template-areas: "header header" "main sidebar" "footer footer"; }
+.layout > header, .logo, .layout nav { display: flex; align-items: center; gap: 20px; }
+.layout > header { grid-area: header; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.layout > footer { grid-area: footer; padding: 20px 0; color: var(--muted); border-top: 1px solid var(--line); }
+.logo { color: var(--ink); font-weight: 900; font-size: 1.65rem; letter-spacing: -.06em; gap: 9px; }
+.logo img { width: 36px; }
+.layout nav a { color: var(--muted); font-weight: 600; }
+.layout nav [aria-current] { color: var(--accent); }
+@media(max-width:850px) {
+  .layout, .layout:has(> aside) { grid-template-areas: "header" "main" "sidebar" "footer"; grid-template-columns: 100%; gap: 18px; }
+  .layout > header, .layout nav { flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 1.25rem; }
+  .logo img { width: 28px; }
+  .layout nav { font-size: .9rem; }
+}
