@@ -1,3 +1,4 @@
+import Buy from '../components/Buy.jsx';
 import { useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDebounce } from '../hooks/useDebounce.js';
@@ -67,7 +68,7 @@ export default function Catalog() {
                 <div className={s.meta}><span>{p.inStock ? 'В наличии' : 'Нет в наличии'}</span><span>★ {p.rating}</span></div>
                 <h2>{p.title}</h2>
               </Link>
-              <div className={s.buy}><strong>{money(p.price)}</strong></div>
+              <div className={s.buy}><strong>{money(p.price)}</strong><Buy product={p} /></div>
             </article>
           ))}
         </section>}

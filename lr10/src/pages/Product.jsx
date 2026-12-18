@@ -1,3 +1,4 @@
+import Buy from '../components/Buy.jsx';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useProducts } from '../hooks/useProducts.js';
 import { money } from '../utils/formatters.js';
@@ -23,7 +24,7 @@ export default function Product() {
             <h1>{p.title}</h1>
             <p>{p.description}</p>
             <p>{p.inStock ? 'В наличии' : 'Нет в наличии'}</p>
-            <div className={s.buy}><strong>{money(p.price)}</strong></div>
+            <div className={s.buy}><strong>{money(p.price)}</strong><Buy product={p} /></div>
           </div>
         </article>}
     </main>

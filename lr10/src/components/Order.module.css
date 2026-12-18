@@ -1,0 +1,11 @@
+.panel, .item, .form { padding: 22px; background: white; border-radius: var(--radius); }
+.panel, .form { display: flex; flex-direction: column; gap: 14px; align-self: start; }
+.panel p, .item, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
+.panel small { color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.panel a { background: var(--accent); color: white; text-align: center; padding: 12px; border-radius: 10px; }
+.item, .form { margin: 18px 0; }
+.item img { width: 110px; }
+.item h2 { font-size: 1.05rem; flex: 1 1 145px; }
+.controls button { padding: 6px 12px; }
+.remove { padding: 6px 0; color: var(--accent); background: transparent; }
+.remove:hover { color: var(--ink); background: transparent; }
