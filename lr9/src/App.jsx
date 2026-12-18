@@ -25,6 +25,7 @@ export default function App() {
 
   const addTodo = (text) => setTodos([...todos, { id: Date.now(), text, completed: false }]);
   const toggleTodo = (id) => setTodos(todos.map(t => t.id === id ? { ...t, completed: !t.completed } : t));
+  const editTodo = (id, text) => setTodos(todos.map(t => t.id === id ? { ...t, text } : t));
   const deleteTodo = (id) => setTodos(todos.filter(t => t.id !== id));
 
   const filteredTodos = todos.filter((todo) => {
@@ -38,7 +39,7 @@ export default function App() {
       <h1>ToDo-лист</h1>
       <TodoForm onAdd={addTodo} />
       <TodoFilters filter={filter} onChange={setFilter} />
-      <TodoList todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} />
+      <TodoList todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} onEdit={editTodo} />
     </main>
   );
 }

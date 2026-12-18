@@ -36,3 +36,8 @@ p { color: var(--text-muted); }
 button:disabled { opacity: .55; cursor: default; }
 .todo-form-meta { flex-basis: 100%; }
 .char-counter { margin-left: auto; white-space: nowrap; color: var(--text-muted); }
+.todo-edit, .todo-edit .form-error { width: 100%; }
+@media (max-width: 560px) {
+  .todo-edit-input { flex-basis: 100%; }
+  li span { flex-basis: 75%; }
+}
