@@ -1,0 +1,9 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #202b40;
+  --accent: #3156bc;
+  --border: #ccd4e2;
+  --text-muted: #59667b;
+  --danger: #ac2438;
+  --danger-soft: #fff3f4;
+}
