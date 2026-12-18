@@ -1,3 +1,4 @@
+import { imagePath } from '../utils/imagePath.js';
 import { useState, useEffect, useMemo } from 'react';
 import { CartContext } from './cart.js';
 import { totals } from '../utils/calculations.js';
@@ -10,7 +11,8 @@ function loadCart() {
     if (!Array.isArray(data)) return [];
     return data.filter(item => item && typeof item.productId === 'string'
       && typeof item.title === 'string' && Number.isFinite(item.price) && item.price > 0
-      && Number.isSafeInteger(item.quantity) && item.quantity > 0);
+      && Number.isSafeInteger(item.quantity) && item.quantity > 0)
+      .map(item => ({ ...item, image: imagePath(item.productId) }));
   } catch {
     return [];
   }
